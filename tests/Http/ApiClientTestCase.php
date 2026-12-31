@@ -61,7 +61,7 @@ abstract class ApiClientTestCase extends \PHPUnit\Framework\TestCase
      *
      * @return ApiClient
      */
-    protected function getClientWithMockedResponse(array $config, $responseBody, $status = 200, \ArrayAccess $container = null)
+    protected function getClientWithMockedResponse(array $config, $responseBody, $status = 200, ?\ArrayAccess $container = null)
     {
         $response = new Response($status, [], json_encode($responseBody));
         $handlerStack = MockHandler::createWithMiddleware([$response]);
