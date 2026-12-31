@@ -2,11 +2,12 @@
 
 namespace Loco\Tests\Http;
 
+use PHPUnit\Framework\Attributes\Group;
+
 /**
  * Tests construction of endpoint URLs from path arguments.
- *
- * @group client
  */
+#[Group('client')]
 class SerializerTest extends ApiClientTestCase
 {
     /**

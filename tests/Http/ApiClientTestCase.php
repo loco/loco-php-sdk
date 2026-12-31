@@ -11,8 +11,6 @@ use GuzzleHttp\Psr7\Response;
 
 /**
  * Mock ApiClient tests.
- *
- * @group client
  */
 abstract class ApiClientTestCase extends \PHPUnit\Framework\TestCase
 {

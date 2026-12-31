@@ -2,11 +2,12 @@
 
 namespace Loco\Tests\Meta;
 
+use PHPUnit\Framework\Attributes\Group;
+
 /**
  * Tests PSR-2 code style of all files.
- *
- * @group meta
  */
+#[Group('meta')]
 class CodeStyleTest extends \PHPUnit\Framework\TestCase
 {
     /**

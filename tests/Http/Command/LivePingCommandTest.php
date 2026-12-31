@@ -4,15 +4,15 @@ namespace Loco\Tests\Http\Command;
 
 use Loco\Tests\Http\ApiClientTestCase;
 use GuzzleHttp\Exception\ClientException;
+use PHPUnit\Framework\Attributes\Group;
 
 /**
  * Test the live /ping API.
  * This does a live request so we can check the SDK is built against the latest API.
- *
- * @group live
- * @group noauth
- * @group readonly
  */
+#[Group('live')]
+#[Group('noauth')]
+#[Group('readonly')]
 class LivePingCommandTest extends ApiClientTestCase
 {
     /**

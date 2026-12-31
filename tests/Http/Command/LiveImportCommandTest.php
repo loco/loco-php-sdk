@@ -4,12 +4,12 @@ namespace Loco\Tests\Http\Command;
 
 use Loco\Tests\Http\ApiClientTestCase;
 use GuzzleHttp\Command\Result;
+use PHPUnit\Framework\Attributes\Group;
 
 /**
  * Test the live /import API.
- *
- * @group live
  */
+#[Group('live')]
 class LiveImportCommandTest extends ApiClientTestCase
 {
     public function testLiveImportPostsValidYaml()

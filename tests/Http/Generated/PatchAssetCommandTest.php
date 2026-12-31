@@ -5,14 +5,14 @@ namespace Loco\Tests\Http\Generated;
 use Loco\Tests\Http\ApiClientTestCase;
 use Loco\Tests\Http\Model\MockRequest;
 use Loco\Tests\Http\Model\MockResponse;
+use PHPUnit\Framework\Attributes\Group;
 
 /**
  * Auto-generated Loco API command test.
  *
  * DO NOT EDIT
- *
- * @group built
  */
+#[Group('built')]
 class PatchAssetCommandTest extends ApiClientTestCase
 {
     /**

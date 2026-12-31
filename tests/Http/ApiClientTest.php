@@ -4,16 +4,15 @@ namespace Loco\Tests\Http;
 
 use Loco\Http\ApiClient;
 use Loco\Tests\Http\Model\MockRequest;
+use PHPUnit\Framework\Attributes\Group;
 
 /**
  * Mock ApiClient tests.
- *
- * @group client
  */
+#[Group('client')]
 class ApiClientTest extends ApiClientTestCase
 {
     /**
-     * @covers \Loco\Http\ApiClient::factory
      * @return ApiClient
      */
     public function testFactoryInitializesClient()
