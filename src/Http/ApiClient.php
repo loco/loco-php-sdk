@@ -3,6 +3,7 @@
 namespace Loco\Http;
 
 use GuzzleHttp\Client;
+use GuzzleHttp\ClientInterface;
 use GuzzleHttp\Command\Guzzle\Description;
 use GuzzleHttp\Command\Guzzle\GuzzleClient;
 
@@ -86,7 +87,7 @@ class ApiClient extends GuzzleClient
             $clientConfig += $config['guzzle'];
         }
         // Prefix Loco identifier to user agent string
-        $clientConfig['headers']['User-Agent'] = 'Loco/'.self::SDK_VERSION.' '.\GuzzleHttp\default_user_agent();
+        $clientConfig['headers']['User-Agent'] = 'Loco/'.self::SDK_VERSION.' GuzzleHttp/'.ClientInterface::MAJOR_VERSION;
         // Handlers may be defined in config for listing on requests and responses.
         // See Guzzle docs: http://docs.guzzlephp.org/en/stable/handlers-and-middleware.html
         if (isset($config['httpHandlerStack']) === true) {

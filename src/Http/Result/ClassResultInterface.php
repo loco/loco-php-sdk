@@ -2,9 +2,10 @@
 
 namespace Loco\Http\Result;
 
+use GuzzleHttp\Command\ResultInterface;
 use Psr\Http\Message\ResponseInterface;
 
-interface ClassResultInterface
+interface ClassResultInterface extends ResultInterface
 {
     /**
      * @param ResponseInterface $response

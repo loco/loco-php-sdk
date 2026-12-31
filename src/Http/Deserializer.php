@@ -51,10 +51,10 @@ class Deserializer extends DefaultDeserializer
      * @param RequestInterface|null $request
      * @param CommandInterface $command
      *
-     * @return Result|ResultInterface|ResponseInterface|ClassResultInterface
+     * @return ResultInterface
      * @throws \Loco\Exception\ValidationException
      */
-    public function __invoke(ResponseInterface $response, RequestInterface $request, CommandInterface $command)
+    public function __invoke(ResponseInterface $response, RequestInterface $request, CommandInterface $command): ResultInterface
     {
         $this->command = $command;
 
@@ -67,19 +67,20 @@ class Deserializer extends DefaultDeserializer
      * @param Parameter $model
      * @param ResponseInterface $response
      *
-     * @return Result|ResultInterface|ResponseInterface|ClassResultInterface
+     * @return ResultInterface
      *
      * @throws \InvalidArgumentException
      * @throws \Loco\Exception\ValidationException
      */
-    protected function visit(Parameter $model, ResponseInterface $response)
+    protected function visit(Parameter $model, ResponseInterface $response): ResultInterface
     {
         $modelType = $model->getType();
         if ('class' === $modelType) {
             if (isset($model->toArray()['class'])) {
                 $class = $model->toArray()['class'];
                 if (is_subclass_of($class, ClassResultInterface::class)) {
-                    $result = $class::fromResponse($response);
+                    // no structured data, so nothing to validate
+                    return $class::fromResponse($response);
                 } else {
                     throw new \InvalidArgumentException(
                         'Result class should implement '.ClassResultInterface::class
@@ -92,7 +93,7 @@ class Deserializer extends DefaultDeserializer
                 );
             }
         } elseif ('response' === $modelType) {
-            return $response;
+            return new Result(['response' => $response]);
         } else {
             $result = parent::visit($model, $response);
             if (isset($model->toArray()['class'])) {

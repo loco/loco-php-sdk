@@ -7,6 +7,7 @@ use GuzzleHttp\Command\Exception\CommandException;
 use GuzzleHttp\Exception\RequestException;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Middleware;
+use Loco\Http\Result\RawResult;
 use Loco\Console\Application;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
@@ -185,7 +186,7 @@ abstract class Command extends BaseCommand
         if (OutputInterface::VERBOSITY_NORMAL < $output->getVerbosity()) {
             $output->writeln('<info>'.$this->getName().' OK</info>');
         }
-        if ($result instanceof Result) {
+        if ($result instanceof Result && !$result instanceof RawResult) {
             $result = $result->toArray();
         }
         if (is_array($result)) {

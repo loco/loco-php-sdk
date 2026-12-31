@@ -45,7 +45,7 @@ class Serializer extends DefaultSerializer
      *
      * @return RequestInterface
      */
-    protected function createRequest(CommandInterface $command)
+    protected function createRequest(CommandInterface $command): RequestInterface
     {
         $operation = $this->description->getOperation($command->getName());
         if ($operation->getUri() === null) {
@@ -108,7 +108,7 @@ class Serializer extends DefaultSerializer
     protected function prepareRequest(
         CommandInterface $command,
         RequestInterface $request
-    ) {
+    ): RequestInterface {
         if ($command->offsetExists('key') === true) {
             $mode = empty($command->offsetGet('auth')) === false
                     ? $command->offsetGet('auth')

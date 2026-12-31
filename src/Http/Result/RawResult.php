@@ -2,13 +2,14 @@
 
 namespace Loco\Http\Result;
 
-use GuzzleHttp\Exception\BadResponseException;
+use GuzzleHttp\Command\Result;
 use Psr\Http\Message\ResponseInterface;
 
 /**
  * Response class for endpoints that return raw, unstructured data that will not be unserialized.
+ * Extends Result because Guzzle requires it. Get the data by casting to string; toArray() is always empty.
  */
-class RawResult implements ClassResultInterface
+class RawResult extends Result implements ClassResultInterface
 {
     private $source;
 
@@ -19,12 +20,12 @@ class RawResult implements ClassResultInterface
      *
      * @return RawResult
      *
-     * @throws \GuzzleHttp\Exception\BadResponseException
+     * @throws \RuntimeException if response is empty
      */
     public static function fromResponse(ResponseInterface $response)
     {
         if (204 === $response->getStatusCode()) {
-            throw new BadResponseException('Response contains no data');
+            throw new \RuntimeException('Response contains no data');
         }
         $result = new self();
 

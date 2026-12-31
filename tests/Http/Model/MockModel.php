@@ -15,7 +15,7 @@ abstract class MockModel implements ToArrayInterface
     /**
      * {@inheritdoc}
      */
-    public function toArray()
+    public function toArray(): array
     {
         return $this->mock;
     }
