@@ -16,7 +16,7 @@ final class BuildCommand extends Command
     /**
      * {@inheritDoc}
      */
-    protected function configure()
+    protected function configure(): void
     {
         $this
             ->setName('loco:build')

@@ -66,7 +66,7 @@ final class Application extends BaseApplication
                     continue;
                 }
             }
-            $this->add(new $className());
+            $this->addCommand(new $className());
         }
 
         return $this;

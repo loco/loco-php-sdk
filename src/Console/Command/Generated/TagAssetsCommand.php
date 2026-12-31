@@ -17,7 +17,7 @@ class TagAssetsCommand extends Command
      * @internal
      * @throws \Symfony\Component\Console\Exception\InvalidArgumentException
      */
-    protected function configure()
+    protected function configure(): void
     {
         $this
             ->setName('loco:tag:assets')
